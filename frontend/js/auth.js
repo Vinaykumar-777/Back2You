@@ -1,7 +1,10 @@
+const API_URL = "https://back2you-5fqz.onrender.com/api/auth";
+
+// STUDENT REGISTRATION
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-    registerForm.addEventListener("submit", function(event) {
+    registerForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
         const name = document.getElementById("fullName").value.trim();
@@ -35,38 +38,37 @@ if (registerForm) {
             return;
         }
 
-        let users = [];
+        message.textContent = "Registering...";
+        message.style.color = "blue";
 
         try {
-            users = JSON.parse(localStorage.getItem("campusFindUsers")) || [];
+            const response = await fetch(`${API_URL}/register`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    studentId,
+                    email,
+                    password
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Registration failed.");
+            }
+
+            message.textContent = data.message;
+            message.style.color = "green";
+
+            registerForm.reset();
+
         } catch (error) {
-            message.textContent = "Unable to read saved accounts. Please contact the administrator.";
+            message.textContent = error.message || "Unable to connect to server.";
             message.style.color = "red";
-            return;
         }
-
-        const existingUser = users.find(function(user) {
-            return user.email === email || user.studentId === studentId;
-        });
-
-        if (existingUser) {
-            message.textContent = "An account with this email or Student ID already exists.";
-            message.style.color = "red";
-            return;
-        }
-
-        users.push({
-            name: name,
-            studentId: studentId,
-            email: email,
-            password: password
-        });
-
-        localStorage.setItem("campusFindUsers", JSON.stringify(users));
-
-        message.textContent = "Registration successful! You can now log in.";
-        message.style.color = "green";
-
-        registerForm.reset();
     });
 }
