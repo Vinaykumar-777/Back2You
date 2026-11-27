@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Claims | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="admin-header">
+        <h1>CampusFind Admin</h1>
+        <nav>
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-items.html">Manage Items</a>
+            <a href="admin-claims.html">Manage Claims</a>
+            <a href="admin-login.html">Logout</a>
+        </nav>
+    </header>
+
+    <main class="admin-claims-container">
+
+        <div class="admin-page-heading">
+            <h2>Manage Student Claims</h2>
+            <p>Review claims submitted by students and update their status.</p>
+        </div>
+
+        <section class="admin-claims-stats">
+            <div class="admin-claim-stat">
+                <h3 id="totalClaims">4</h3>
+                <p>Total Claims</p>
+            </div>
+
+            <div class="admin-claim-stat">
+                <h3 id="pendingClaims">2</h3>
+                <p>Pending Claims</p>
+            </div>
+
+            <div class="admin-claim-stat">
+                <h3 id="approvedClaims">1</h3>
+                <p>Approved Claims</p>
+            </div>
+
+            <div class="admin-claim-stat">
+                <h3 id="rejectedClaims">1</h3>
+                <p>Rejected Claims</p>
+            </div>
+        </section>
+
+        <section class="admin-claims-section">
+
+            <div class="admin-claims-toolbar">
+                <input type="text" id="claimSearch" placeholder="Search by student or item name...">
+
+                <select id="claimStatusFilter">
+                <option value="all">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-claims-table">
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Student Name</th>
+                            <th>Item Name</th>
+                            <th>Student Email</th>
+                            <th>Ownership Details</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="claimsTableBody">
+
+                        <tr data-status="Pending">
+                            <td>CLM001</td>
+                            <td>Rahul</td>
+                            <td>Black Wallet</td>
+                            <td>rahul@example.com</td>
+                            <td>Contains my college ID.</td>
+                            <td>
+                                <span class="admin-status pending">Pending</span>
+                            </td>
+                            <td class="admin-claim-actions">
+                                <button data-action="approve" class="approve-btn">
+                                Approve
+                            </button>
+                                <button data-action="reject" class="reject-btn">
+                                Reject
+                            </button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Approved">
+                            <td>CLM002</td>
+                            <td>Priya</td>
+                            <td>Blue Water Bottle</td>
+                            <td>priya@example.com</td>
+                            <td>There is a sticker on the bottle.</td>
+                            <td>
+                                <span class="admin-status approved">Approved</span>
+                            </td>
+                            <td class="admin-claim-actions">
+                                <button data-action="approve" class="approve-btn">
+                                Approve
+                            </button>
+                                <button data-action="reject" class="reject-btn">
+                                Reject
+                            </button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Pending">
+                            <td>CLM003</td>
+                            <td>Arun</td>
+                            <td>Wireless Headphones</td>
+                            <td>arun@example.com</td>
+                            <td>Black case with a small scratch.</td>
+                            <td>
+                                <span class="admin-status pending">Pending</span>
+                            </td>
+                            <td class="admin-claim-actions">
+                                <button data-action="approve" class="approve-btn">
+                                Approve
+                            </button>
+                                <button data-action="reject" class="reject-btn">
+                                Reject
+                            </button>
+                            </td>
+                        </tr>
+
+                        <tr data-status="Rejected">
+                            <td>CLM004</td>
+                            <td>Meena</td>
+                            <td>Student ID Card</td>
+                            <td>meena@example.com</td>
+                            <td>Unable to provide matching details.</td>
+                            <td>
+                                <span class="admin-status rejected">Rejected</span>
+                            </td>
+                            <td class="admin-claim-actions">
+                                <button data-action="approve" class="approve-btn">
+                                Approve
+                            </button>
+                                <button data-action="reject" class="reject-btn">
+                                Reject
+                            </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="noClaimsMessage" class="no-items-message" hidden>
+                No matching claims found.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script src="js/admin-claims.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Claims | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="claims-page">
+
+    <nav class="navbar">
+        <div class="logo">CampusFind</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="items.html">Browse Items</a>
+            <a href="report-item.html">Report Item</a>
+            <a href="claims.html" class="active">My Claims</a>
+            <a href="claim.html">Submit a Claim</a>
+            <a href="profile.html">My Profile</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <main class="claims-container">
+
+        <section class="claims-header">
+            <h1>My Claims</h1>
+            <p>Track the status of your submitted item claims.</p>
+            <a href="items.html" class="back-dashboard">Browse Items</a>
+        </section>
+
+        <section class="claims-stats">
+
+            <div class="claims-stat-card">
+                <h3>Total Claims</h3>
+                <p>3</p>
+            </div>
+
+            <div class="claims-stat-card">
+                <h3>Pending</h3>
+                <p>1</p>
+            </div>
+
+            <div class="claims-stat-card">
+                <h3>Approved</h3>
+                <p>1</p>
+            </div>
+
+            <div class="claims-stat-card">
+                <h3>Rejected</h3>
+                <p>1</p>
+            </div>
+
+        </section>
+
+        <section class="claims-content">
+
+            <h2>Claim History</h2>
+
+            <div class="claims-table-wrapper">
+
+                <table class="claims-table">
+
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Item Name</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>CLM001</td>
+                            <td>Black Wireless Headphones</td>
+                            <td>20 Nov 2026</td>
+                            <td><span class="claim-pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>CLM002</td>
+                            <td>Blue Water Bottle</td>
+                            <td>18 Nov 2026</td>
+                            <td><span class="claim-approved">Approved</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>CLM003</td>
+                            <td>Student ID Card</td>
+                            <td>15 Nov 2026</td>
+                            <td><span class="claim-rejected">Rejected</span></td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 CampusFind | Campus Lost and Found Portal</p>
+    </footer>
+
+    <script src="js/claims.js"></script>
+
+</body>
+
+</html>

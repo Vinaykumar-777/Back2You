@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submit a Claim | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="claim-page">
+
+    <nav class="navbar">
+        <div class="logo">CampusFind</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="items.html">Browse Items</a>
+            <a href="report-item.html">Report Item</a>
+            <a href="claims.html">My Claims</a>
+            <a href="claim.html" class="active">Submit a Claim</a>
+            <a href="profile.html">My Profile</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <main class="claim-container">
+
+        <section class="claim-heading">
+            <h1>Submit an Item Claim</h1>
+            <p>Provide the necessary information to verify your ownership of the item.</p>
+        </section>
+
+        <section class="claim-form-card">
+
+            <form id="claimForm">
+
+                <input type="hidden" id="selectedItemId" name="selectedItemId">
+
+                <div class="claim-form-group">
+                    <label for="studentName">Student Name *</label>
+                    <input type="text" id="studentName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="studentId">Student ID *</label>
+                    <input type="text" id="studentId" required placeholder="Enter your student ID">
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="studentEmail">Email Address *</label>
+                    <input type="email" id="studentEmail" required placeholder="Enter your college email">
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="itemName">Item Name *</label>
+                    <input type="text" id="itemName" required placeholder="Enter the item name">
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="itemDescription">Item Identification Details *</label>
+                    <textarea id="itemDescription" rows="4" required placeholder="Describe unique features, marks, stickers, etc."></textarea>
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="ownershipProof">Proof of Ownership *</label>
+                    <textarea id="ownershipProof" rows="4" required placeholder="Explain how you can prove this item belongs to you."></textarea>
+                </div>
+
+                <div class="claim-form-group">
+                    <label for="proofImage">Upload Supporting Image (Optional)</label>
+                    <input type="file" id="proofImage" accept="image/*">
+                    <small>Maximum file size: 5 MB</small>
+                </div>
+
+                <div id="claimMessage" class="claim-message" hidden></div>
+
+                <button type="submit" class="claim-submit-button">
+                    Submit Claim
+                </button>
+
+                <a href="items.html" class="claim-cancel-button">
+                    Cancel and Browse Items
+                </a>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 CampusFind | Campus Lost and Found Portal</p>
+    </footer>
+
+    <script src="js/claim.js"></script>
+
+</body>
+
+</html>

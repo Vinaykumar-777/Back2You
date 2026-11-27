@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <nav class="navbar">
+        <div class="logo">CampusFind Admin</div>
+        <div class="nav-links">
+            <a href="admin-dashboard.html">Dashboard</a>
+            <a href="admin-items.html">Manage Items</a>
+            <a href="admin-claims.html">Manage Claims</a>
+            <a href="index.html">Home</a>
+            <a href="admin-login.html">Logout</a>
+        </div>
+    </nav>
+
+    <main class="admin-container">
+
+        <section class="admin-welcome">
+            <h1>Admin Dashboard</h1>
+            <p>Manage CampusFind lost and found activities.</p>
+        </section>
+
+        <section class="admin-stats">
+
+            <div class="admin-stat-card">
+                <h2>120</h2>
+                <p>Registered Students</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h2>45</h2>
+                <p>Total Reported Items</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h2>25</h2>
+                <p>Lost Items</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h2>20</h2>
+                <p>Found Items</p>
+            </div>
+
+            <div class="admin-stat-card">
+                <h2>8</h2>
+                <p>Pending Claims</p>
+            </div>
+
+        </section>
+
+        <section class="admin-section">
+            <h2>Quick Management</h2>
+
+            <div class="admin-management-grid">
+
+                <a href="admin-items.html">
+                    <h3>Manage Items</h3>
+                    <p>Review and update reported items.</p>
+                </a>
+
+                <a href="admin-claims.html">
+                    <h3>Manage Claims</h3>
+                    <p>Review, approve or reject claims.</p>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="admin-section">
+            <h2>Recent Reported Items</h2>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Type</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Black Wallet</td>
+                            <td>Lost</td>
+                            <td>Library</td>
+                            <td>Pending</td>
+                        </tr>
+
+                        <tr>
+                            <td>Blue Bottle</td>
+                            <td>Found</td>
+                            <td>Block A</td>
+                            <td>Approved</td>
+                        </tr>
+
+                        <tr>
+                            <td>Wireless Headphones</td>
+                            <td>Lost</td>
+                            <td>Canteen</td>
+                            <td>Pending</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 CampusFind | Administration Panel</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="auth-page">
+
+    <nav class="navbar">
+        <div class="logo">CampusFind</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="items.html">Browse Items</a>
+            <a href="report-item.html" class="active">Report Item</a>
+            <a href="claims.html">My Claims</a>
+            <a href="claim.html">Submit a Claim</a>
+            <a href="profile.html">My Profile</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <main class="report-container">
+        <section class="report-card">
+            <h1>Report an Item</h1>
+
+            <p class="auth-subtitle">
+                Help reunite lost belongings with their owners.
+            </p>
+
+            <form id="reportForm">
+
+                <div class="form-group">
+                    <label for="itemType">Report Type</label>
+                    <select id="itemType" required>
+                        <option value="">Select report type</option>
+                        <option value="Lost">I Lost an Item</option>
+                        <option value="Found">I Found an Item</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemName">Item Name</label>
+                    <input type="text" id="itemName" placeholder="Example: Black wallet" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemCategory">Category</label>
+                    <select id="itemCategory" required>
+                        <option value="">Select category</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="ID Cards">ID Cards</option>
+                        <option value="Bags">Bags</option>
+                        <option value="Books">Books</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Accessories">Accessories</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDescription">Description</label>
+                    <textarea id="itemDescription" rows="4" placeholder="Describe the item, including its colour or identifying details..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemLocation">Campus Location</label>
+                    <input type="text" id="itemLocation" placeholder="Example: Library, Block A" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemDate">Date Lost or Found</label>
+                    <input type="date" id="itemDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="itemImage">Upload Item Image (Optional)</label>
+                    <input type="file" id="itemImage" accept="image/*">
+                    <div id="imagePreview" class="image-preview"></div>
+                </div>
+
+                <button type="submit" class="auth-button">
+                    Submit Report
+                </button>
+
+                <p id="reportMessage" class="form-message"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </section>
+    </main>
+
+    <script src="js/report.js"></script>
+
+</body>
+
+</html>

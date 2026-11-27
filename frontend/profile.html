@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+
+            <h1>CampusFind</h1>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="items.html">Browse Items</a>
+                <a href="report-item.html">Report Item</a>
+                <a href="claims.html">My Claims</a>
+                <a href="claim.html">Submit a Claim</a>
+                <a href="profile.html" class="active">My Profile</a>
+                <a href="notifications.html">Notifications</a>
+                <a href="login.html">Logout</a>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="profile-container">
+
+        <section class="profile-heading">
+            <h2>My Profile</h2>
+            <p>View and manage your student information.</p>
+        </section>
+
+        <section class="profile-card">
+
+            <div class="profile-avatar">
+                <span>R</span>
+            </div>
+
+            <h2 id="profileName">Rahul Kumar</h2>
+            <p class="profile-role">Student Account</p>
+
+            <div class="profile-details">
+
+                <div class="profile-field">
+                    <label>Full Name</label>
+                    <input type="text" id="name" value="Rahul Kumar" disabled>
+                </div>
+
+                <div class="profile-field">
+                    <label>Email Address</label>
+                    <input type="email" id="email" value="rahul@gmail.com" disabled>
+                </div>
+
+                <div class="profile-field">
+                    <label>Student ID</label>
+                    <input type="text" id="studentId" value="STU2024001" disabled>
+                </div>
+
+                <div class="profile-field">
+                    <label>Department</label>
+                    <input type="text" id="department" value="Computer Science" disabled>
+                </div>
+
+                <div class="profile-field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" value="9876543210" disabled>
+                </div>
+
+                <div class="profile-field">
+                    <label>Year of Study</label>
+                    <input type="text" id="year" value="3rd Year" disabled>
+                </div>
+
+            </div>
+
+            <div class="profile-buttons">
+
+                <button type="button" id="editBtn" class="btn-primary">
+                    Edit Profile
+                </button>
+
+                <button type="button" id="saveBtn" class="btn-success" hidden>
+                    Save Changes
+                </button>
+
+                <button type="button" id="cancelBtn" class="btn-secondary" hidden>
+                    Cancel
+                </button>
+
+            </div>
+
+            <p id="profileMessage"></p>
+
+        </section>
+
+        <section class="profile-stats">
+
+            <div class="stat-card">
+                <h3>3</h3>
+                <p>Items Reported</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>2</h3>
+                <p>Claims Submitted</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>1</h3>
+                <p>Items Recovered</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="js/profile.js"></script>
+
+</body>
+
+</html>

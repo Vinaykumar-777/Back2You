@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>CampusFind</h1>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="items.html">Browse Items</a>
+                <a href="report-item.html">Report Item</a>
+                <a href="claims.html">My Claims</a>
+                <a href="profile.html">My Profile</a>
+                <a href="notifications.html" class="active">Notifications</a>
+                <a href="login.html">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="notifications-container">
+
+        <section class="notifications-heading">
+            <h2>My Notifications 🔔</h2>
+            <p>Stay updated about your lost and found items.</p>
+        </section>
+
+        <section class="notification-summary">
+            <div class="notification-count">
+                <h3 id="totalCount">5</h3>
+                <p>Total Notifications</p>
+            </div>
+
+            <div class="notification-count">
+                <h3 id="unreadCount">3</h3>
+                <p>Unread Notifications</p>
+            </div>
+        </section>
+
+        <section class="notification-controls">
+
+            <div class="notification-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="unread">Unread</button>
+                <button class="filter-btn" data-filter="read">Read</button>
+            </div>
+
+            <button id="markAllReadBtn" class="mark-all-btn">
+                Mark All as Read
+            </button>
+
+        </section>
+
+        <section class="notification-list" id="notificationList">
+
+            <article class="notification-card unread" data-id="1">
+                <div class="notification-icon">✅</div>
+                <div class="notification-content">
+                    <h3>Claim Approved!</h3>
+                    <p>Your claim for the Black Wallet has been approved.</p>
+                    <small>Today, 10:30 AM</small>
+                </div>
+                <div class="notification-actions">
+                    <button class="mark-read-btn">Mark Read</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </article>
+
+            <article class="notification-card unread" data-id="2">
+                <div class="notification-icon">📢</div>
+                <div class="notification-content">
+                    <h3>New Item Reported</h3>
+                    <p>A Blue Water Bottle has been reported in the library.</p>
+                    <small>Yesterday, 3:15 PM</small>
+                </div>
+                <div class="notification-actions">
+                    <button class="mark-read-btn">Mark Read</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </article>
+
+            <article class="notification-card unread" data-id="3">
+                <div class="notification-icon">⏳</div>
+                <div class="notification-content">
+                    <h3>Claim Under Review</h3>
+                    <p>Your claim for Wireless Headphones is being reviewed.</p>
+                    <small>Yesterday, 11:00 AM</small>
+                </div>
+                <div class="notification-actions">
+                    <button class="mark-read-btn">Mark Read</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </article>
+
+            <article class="notification-card read" data-id="4">
+                <div class="notification-icon">❌</div>
+                <div class="notification-content">
+                    <h3>Claim Rejected</h3>
+                    <p>Your claim for the Student ID Card was rejected.</p>
+                    <small>2 days ago</small>
+                </div>
+                <div class="notification-actions">
+                    <button class="mark-read-btn">Mark Read</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </article>
+
+            <article class="notification-card read" data-id="5">
+                <div class="notification-icon">👋</div>
+                <div class="notification-content">
+                    <h3>Welcome to CampusFind!</h3>
+                    <p>Thank you for joining our campus lost-and-found community.</p>
+                    <small>3 days ago</small>
+                </div>
+                <div class="notification-actions">
+                    <button class="mark-read-btn">Mark Read</button>
+                    <button class="delete-btn">Delete</button>
+                </div>
+            </article>
+
+        </section>
+
+        <p id="emptyMessage" hidden>No notifications found.</p>
+
+    </main>
+
+    <script src="js/notifications.js"></script>
+
+</body>
+
+</html>

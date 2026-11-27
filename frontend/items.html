@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items | CampusFind</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="items-page">
+
+    <nav class="navbar">
+        <div class="logo">CampusFind</div>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="items.html" class="active">Browse Items</a>
+            <a href="report-item.html">Report Item</a>
+            <a href="claims.html">My Claims</a>
+            <a href="claim.html">Submit a Claim</a>
+            <a href="profile.html">My Profile</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="login.html">Logout</a>
+        </div>
+    </nav>
+
+    <main class="items-container">
+
+        <section class="items-header">
+            <h1>Lost and Found Items</h1>
+            <p>Search for lost belongings or help someone find their item.</p>
+        </section>
+
+        <section class="items-controls">
+
+            <input type="text" id="itemSearch" placeholder="Search by item name or location...">
+
+            <select id="itemFilter">
+                <option value="all">All Items</option>
+                <option value="lost">Lost Items</option>
+                <option value="found">Found Items</option>
+            </select>
+
+        </section>
+
+        <section class="items-grid" id="itemsGrid">
+
+            <article class="item-card" data-type="lost">
+                <div class="item-image wallet-image">
+                    <span>WALLET</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-lost">LOST</span>
+                    <h3>Black Wallet</h3>
+                    <p>Black leather wallet with a college ID card.</p>
+                    <p><strong>Location:</strong> Library</p>
+                    <p><strong>Date:</strong> 21 Nov 2026</p>
+                    <a href="item-details.html?id=sample-wallet" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+            <article class="item-card" data-type="found">
+                <div class="item-image bottle-image">
+                    <span>WATER BOTTLE</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-found">FOUND</span>
+                    <h3>Blue Water Bottle</h3>
+                    <p>Blue reusable bottle with a sticker.</p>
+                    <p><strong>Location:</strong> Block A</p>
+                    <p><strong>Date:</strong> 20 Nov 2026</p>
+                    <a href="item-details.html?id=sample-bottle" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+            <article class="item-card" data-type="lost">
+                <div class="item-image headphones-image">
+                    <span>HEADPHONES</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-lost">LOST</span>
+                    <h3>Wireless Headphones</h3>
+                    <p>Black wireless headphones with a case.</p>
+                    <p><strong>Location:</strong> Canteen</p>
+                    <p><strong>Date:</strong> 19 Nov 2026</p>
+                    <a href="item-details.html?id=sample-headphones" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+            <article class="item-card" data-type="found">
+                <div class="item-image id-image">
+                    <span>ID CARD</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-found">FOUND</span>
+                    <h3>Student ID Card</h3>
+                    <p>Student identification card found on campus.</p>
+                    <p><strong>Location:</strong> Cafeteria</p>
+                    <p><strong>Date:</strong> 18 Nov 2026</p>
+                    <a href="item-details.html?id=sample-idcard" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+            <article class="item-card" data-type="lost">
+                <div class="item-image keys-image">
+                    <span>KEYS</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-lost">LOST</span>
+                    <h3>Set of Keys</h3>
+                    <p>Three keys attached to a small keychain.</p>
+                    <p><strong>Location:</strong> Parking Area</p>
+                    <p><strong>Date:</strong> 17 Nov 2026</p>
+                    <a href="item-details.html?id=sample-keys" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+            <article class="item-card" data-type="found">
+                <div class="item-image notebook-image">
+                    <span>NOTEBOOK</span>
+                </div>
+                <div class="item-details">
+                    <span class="item-found">FOUND</span>
+                    <h3>Blue Notebook</h3>
+                    <p>Blue notebook with handwritten notes.</p>
+                    <p><strong>Location:</strong> Classroom B</p>
+                    <p><strong>Date:</strong> 16 Nov 2026</p>
+                    <a href="item-details.html?id=sample-notebook" class="item-button">
+                        View Details
+                    </a>
+                </div>
+            </article>
+
+        </section>
+
+        <p id="noItemsMessage" class="no-items" hidden>
+            No matching items found.
+        </p>
+
+        <div class="items-report-link">
+            <p>Can't find your item?</p>
+            <a href="report-item.html">Report a Lost or Found Item</a>
+        </div>
+
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 CampusFind | Campus Lost and Found Portal</p>
+    </footer>
+
+    <script src="js/items.js"></script>
+
+</body>
+
+</html>
