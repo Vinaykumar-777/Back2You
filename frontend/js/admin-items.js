@@ -1,4 +1,7 @@
-// CAMPUSFIND - ADMIN ITEM MANAGEMENT
+// BACK2YOU - ADMIN ITEM MANAGEMENT
+
+const ADMIN_ITEMS_API_URL =
+    "https://back2you-5fqz.onrender.com/api/items";
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -20,19 +23,27 @@ document.addEventListener("DOMContentLoaded", function() {
         return;
     }
 
-    // LOAD REPORTED ITEMS
-    function getItems() {
-        try {
-            const items = JSON.parse(
-                localStorage.getItem("campusFindItems") || "[]"
-            );
+    let allItems = [];
 
-            return Array.isArray(items) ? items : [];
+    // FORMAT ITEM STATUS
+    function formatStatus(status) {
 
-        } catch (error) {
-            console.error("Unable to load items:", error);
-            return [];
-        }
+        const value = (status || "available").toLowerCase();
+
+        if (value === "claimed") return "Claimed";
+        if (value === "returned") return "Returned";
+
+        return "Available";
+    }
+
+    // CREATE TABLE CELL
+    function createCell(value) {
+
+        const cell = document.createElement("td");
+
+        cell.textContent = value || "Not provided";
+
+        return cell;
     }
 
     // UPDATE STATISTICS
@@ -40,94 +51,82 @@ document.addEventListener("DOMContentLoaded", function() {
 
         totalItems.textContent = items.length;
 
+        // These existing cards are retained for compatibility.
+        // Pending, Approved and Rejected are not Item model statuses.
         pendingItems.textContent = items.filter(
-            item => (item.status || "Pending") === "Pending"
+            item => !item.status || item.status === "available"
         ).length;
 
         approvedItems.textContent = items.filter(
-            item => item.status === "Approved"
+            item => item.status === "claimed"
         ).length;
 
         rejectedItems.textContent = items.filter(
-            item => item.status === "Rejected"
+            item => item.status === "returned"
         ).length;
     }
 
-    // CREATE TABLE CELL
-    function createCell(value) {
-        const cell = document.createElement("td");
-        cell.textContent = value || "Not provided";
-        return cell;
-    }
-
     // DISPLAY ITEMS
-    function displayItems() {
-
-        const items = getItems();
+    function displayItems(items) {
 
         itemsTableBody.innerHTML = "";
+
+        if (items.length === 0) {
+
+            noItemsMessage.hidden = false;
+            noItemsMessage.textContent = "No matching items found.";
+
+            return;
+        }
+
+        noItemsMessage.hidden = true;
 
         items.forEach(function(item) {
 
             const row = document.createElement("tr");
 
-            row.dataset.itemId = item.id;
-            row.dataset.status = item.status || "Pending";
+            row.dataset.itemId = item._id;
+            row.dataset.status = formatStatus(item.status).toLowerCase();
 
-            row.appendChild(createCell(item.name));
+            row.appendChild(createCell(item.itemName));
 
             row.appendChild(
-                createCell(item.category || item.type)
+                createCell(
+                    item.category + " (" +
+                    (item.type || "").toUpperCase() + ")"
+                )
             );
 
             row.appendChild(createCell(item.location));
 
+            const reporter = item.reportedBy;
+
             row.appendChild(
-                createCell(item.reportedBy || item.studentName || "Student")
+                createCell(
+                    reporter && typeof reporter === "object" ?
+                    reporter.name :
+                    "Student"
+                )
             );
 
             const statusCell = document.createElement("td");
+
             const statusBadge = document.createElement("span");
 
-            const currentStatus = item.status || "Pending";
+            const status = formatStatus(item.status);
 
             statusBadge.className =
-                "admin-status " + currentStatus.toLowerCase();
+                "admin-status " + status.toLowerCase();
 
-            statusBadge.textContent = currentStatus;
+            statusBadge.textContent = status;
 
             statusCell.appendChild(statusBadge);
             row.appendChild(statusCell);
-
-            const actionsCell = document.createElement("td");
-            actionsCell.className = "admin-actions";
-
-            const approveButton = document.createElement("button");
-            approveButton.textContent = "Approve";
-            approveButton.className = "approve-btn";
-            approveButton.dataset.action = "approve";
-
-            const rejectButton = document.createElement("button");
-            rejectButton.textContent = "Reject";
-            rejectButton.className = "reject-btn";
-            rejectButton.dataset.action = "reject";
-
-            const deleteButton = document.createElement("button");
-            deleteButton.textContent = "Delete";
-            deleteButton.className = "delete-btn";
-            deleteButton.dataset.action = "delete";
-
-            actionsCell.appendChild(approveButton);
-            actionsCell.appendChild(rejectButton);
-            actionsCell.appendChild(deleteButton);
-
-            row.appendChild(actionsCell);
 
             itemsTableBody.appendChild(row);
 
         });
 
-        updateItemStats(items);
         filterItems();
     }
 
@@ -135,7 +134,8 @@ document.addEventListener("DOMContentLoaded", function() {
     function filterItems() {
 
         const searchText = itemSearch.value.toLowerCase().trim();
-        const selectedStatus = statusFilter.value;
+
+        const selectedStatus = statusFilter.value.toLowerCase();
 
         const rows = itemsTableBody.querySelectorAll("tr");
 
@@ -143,9 +143,8 @@ document.addEventListener("DOMContentLoaded", function() {
 
         rows.forEach(function(row) {
 
-            const rowText = row.textContent.toLowerCase();
-
-            const matchesSearch = rowText.includes(searchText);
+            const matchesSearch =
+                row.textContent.toLowerCase().includes(searchText);
 
             const matchesStatus =
                 selectedStatus === "all" ||
@@ -162,95 +161,64 @@ document.addEventListener("DOMContentLoaded", function() {
         });
 
         noItemsMessage.hidden = visibleCount !== 0;
+
+        if (visibleCount === 0) {
+            noItemsMessage.textContent = "No matching items found.";
+        }
     }
 
-    // HANDLE APPROVE, REJECT AND DELETE
-    itemsTableBody.addEventListener("click", function(event) {
+    // LOAD ITEMS FROM MONGODB THROUGH BACKEND
+    async function loadItems() {
 
-        const button = event.target.closest("button[data-action]");
-
-        if (!button) return;
-
-        const row = button.closest("tr");
-
-        if (!row) return;
-
-        const itemId = row.dataset.itemId;
-        const action = button.dataset.action;
-
-        let items = getItems();
-
-        const itemIndex = items.findIndex(function(item) {
-            return item.id === itemId;
-        });
-
-        if (itemIndex === -1) {
-            alert("Item not found. Please refresh the page.");
-            return;
-        }
-
-        if (action === "delete") {
-
-            const confirmed = confirm(
-                "Are you sure you want to delete this item?"
-            );
-
-            if (!confirmed) return;
-
-            items.splice(itemIndex, 1);
-
-        } else if (action === "approve") {
-
-            items[itemIndex].status = "Approved";
-
-        } else if (action === "reject") {
-
-            items[itemIndex].status = "Rejected";
-
-        } else {
-            return;
-        }
+        itemsTableBody.innerHTML = `
+            <tr>
+                <td colspan="5">Loading reported items...</td>
+            </tr>
+        `;
 
         try {
 
-            localStorage.setItem(
-                "campusFindItems",
-                JSON.stringify(items)
+            const response = await fetch(ADMIN_ITEMS_API_URL);
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to load reported items."
+                );
+            }
+
+            allItems = Array.isArray(data.items) ? data.items : [];
+
+            updateItemStats(allItems);
+
+            displayItems(allItems);
+
+            console.log(
+                "Back2You admin items loaded:",
+                allItems.length
             );
-
-            if (action === "approve") {
-                alert("Item approved successfully!");
-            }
-
-            if (action === "reject") {
-                alert("Item rejected successfully!");
-            }
-
-            if (action === "delete") {
-                alert("Item deleted successfully!");
-            }
-
-            displayItems();
 
         } catch (error) {
 
-            console.error("Unable to update item:", error);
+            console.error("Admin items loading error:", error);
 
-            alert("Unable to save the changes. Please try again.");
+            itemsTableBody.innerHTML = "";
+
+            noItemsMessage.hidden = false;
+
+            noItemsMessage.textContent =
+                error.message || "Unable to connect to the backend.";
 
         }
+    }
 
-    });
-
-    // SEARCH EVENT
+    // SEARCH AND FILTER EVENTS
     itemSearch.addEventListener("input", filterItems);
 
-    // FILTER EVENT
     statusFilter.addEventListener("change", filterItems);
 
     // INITIAL LOAD
-    displayItems();
-
-    console.log("CampusFind Admin Items loaded successfully!");
+    loadItems();
 
 });
