@@ -1,4 +1,4 @@
-// CAMPUSFIND - STUDENT PROFILE
+// BACK2YOU - STUDENT PROFILE
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -195,6 +195,6 @@ document.addEventListener("DOMContentLoaded", function() {
     // INITIAL LOAD
     loadProfile();
 
-    console.log("CampusFind Profile loaded successfully!");
+    console.log("Back2You Profile loaded successfully!");
 
 });

@@ -1,4 +1,4 @@
-// CAMPUSFIND - CLAIM SUBMISSION FORM
+// BACK2YOU - CLAIM SUBMISSION FORM
 
 document.addEventListener("DOMContentLoaded", function() {
 

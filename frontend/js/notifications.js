@@ -1,4 +1,4 @@
-// CAMPUSFIND - STUDENT NOTIFICATIONS
+// BACK2YOU - STUDENT NOTIFICATIONS
 
 document.addEventListener("DOMContentLoaded", function() {
 
@@ -197,6 +197,6 @@ document.addEventListener("DOMContentLoaded", function() {
 
     displayNotifications();
 
-    console.log("CampusFind Notifications loaded successfully!");
+    console.log("Back2You Notifications loaded successfully!");
 
 });

@@ -1,4 +1,4 @@
-// CAMPUSFIND - ADMIN LOGIN DEMO
+// BACK2YOU - ADMIN LOGIN DEMO
 
 const adminLoginForm = document.getElementById("adminLoginForm");
 const adminLoginMessage = document.getElementById("adminLoginMessage");

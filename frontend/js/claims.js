@@ -1,4 +1,4 @@
-// CAMPUSFIND - MY CLAIMS PAGE
+// BACK2YOU - MY CLAIMS PAGE
 
 document.addEventListener("DOMContentLoaded", function() {
 

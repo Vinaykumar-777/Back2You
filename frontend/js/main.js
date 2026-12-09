@@ -140,6 +140,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     displayItems(items);
 
-    console.log("CampusFind homepage loaded successfully!");
+    console.log("Back2You homepage loaded successfully!");
 
 });
