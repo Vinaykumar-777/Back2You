@@ -4,163 +4,310 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Browse Items | Back2You</title>
+
+    <title>Back2You | Sai University</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
-<body class="items-page">
+<body class="home-page b2y-home">
 
-    <nav class="navbar">
-        <div class="logo">Back2You</div>
+    <!-- Navigation -->
+    <header class="navbar home-navbar b2y-navbar">
 
-        <div class="nav-links">
-            <a href="index.html">Home</a>
-            <a href="dashboard.html">Dashboard</a>
-            <a href="items.html" class="active">Browse Items</a>
+        <a href="index.html" class="logo b2y-logo">
+            Back<span>2You</span><small>.</small>
+        </a>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="items.html">Browse Items</a>
             <a href="report-item.html">Report Item</a>
-            <a href="claims.html">My Claims</a>
-            <a href="claim.html">Submit a Claim</a>
-            <a href="profile.html">My Profile</a>
-            <a href="notifications.html">Notifications</a>
-            <a href="login.html">Logout</a>
+            <a href="login.html">Login</a>
+            <a href="admin-login.html">Admin Login</a>
+            <a href="register.html" class="nav-button">Get Started <span>↗</span></a>
+        </nav>
+
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero home-hero b2y-hero">
+
+        <div class="home-hero-content b2y-hero-content">
+
+            <div class="hero-badge b2y-badge">
+                <span class="hero-badge-dot"></span> SAI UNIVERSITY · STUDENT COMMUNITY
+            </div>
+
+            <h1>
+                Lost something?
+                <span>Let's bring it</span>
+                <span class="hero-highlight">Back2You.</span>
+            </h1>
+
+            <p class="hero-description">
+                Your belongings deserve a way home. Report lost items, discover found belongings and reconnect with what matters through your campus community.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="report-item.html" class="primary-button">
+                    Report an Item <span>↗</span>
+                </a>
+
+                <a href="items.html" class="secondary-button">
+                    Explore Listings <span>→</span>
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+                <span class="trust-icon">✓</span> Together, we make lost things found again.
+            </div>
+
         </div>
-    </nav>
 
-    <main class="items-container">
 
-        <section class="items-header">
-            <h1>Lost and Found Items</h1>
-            <p>Search for lost belongings or help someone find their item.</p>
-        </section>
+        <div class="home-hero-visual b2y-hero-visual">
 
-        <section class="items-controls">
+            <div class="b2y-visual-orbit"></div>
 
-            <input type="text" id="itemSearch" placeholder="Search by item name or location...">
+            <div class="b2y-visual-main">
+                <div class="b2y-visual-top">
+                    <span>THE JOURNEY BACK</span>
+                    <span class="b2y-live-dot"></span>
+                </div>
 
-            <select id="itemFilter">
-                <option value="all">All Items</option>
-                <option value="lost">Lost Items</option>
-                <option value="found">Found Items</option>
+                <div class="b2y-backpack">🎒</div>
+
+                <h3>Every item has a story.</h3>
+
+                <p>Let's help it find its way home.</p>
+
+                <div class="b2y-visual-bottom">
+                    <span>LOST</span>
+                    <span class="b2y-visual-line"></span>
+                    <span>FOUND</span>
+                    <span class="b2y-visual-check">✓</span>
+                </div>
+            </div>
+
+            <div class="b2y-floating-note b2y-note-one">
+                <span class="b2y-note-icon">🔎</span>
+                <div>
+                    <strong>Search & discover</strong>
+                    <small>Find what matters</small>
+                </div>
+            </div>
+
+            <div class="b2y-floating-note b2y-note-two">
+                <span class="b2y-note-icon">🤝</span>
+                <div>
+                    <strong>A happy reunion</strong>
+                    <small>One community, together</small>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Statistics -->
+    <section class="statistics home-statistics b2y-statistics">
+
+        <div class="stat-card">
+            <div class="stat-icon">📦</div>
+            <h2>10<span>+</span></h2>
+            <p>Sample Listings</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🕒</div>
+            <h2>24<span>/7</span></h2>
+            <p>Online Access</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎓</div>
+            <h2>1</h2>
+            <p>Campus Community</p>
+        </div>
+
+    </section>
+
+
+    <!-- Search Section -->
+    <section class="search-section home-search-section b2y-search" id="items">
+
+        <div class="b2y-section-label">✦ QUICK SEARCH</div>
+
+        <h2>What are you looking for?</h2>
+
+        <p>Your next search could bring something important back.</p>
+
+        <div class="search-container home-search-container b2y-search-container">
+
+            <div class="home-search-input">
+                <span>⌕</span>
+                <input type="text" id="searchInput" placeholder="Try searching for a wallet, phone, ID card...">
+            </div>
+
+            <select id="categoryFilter">
+                <option value="">All Categories</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Documents">Documents</option>
+                <option value="Bags">Bags</option>
+                <option value="Other">Other</option>
             </select>
 
-        </section>
+            <select id="typeFilter">
+                <option value="">All Types</option>
+                <option value="Lost">Lost</option>
+                <option value="Found">Found</option>
+            </select>
 
-        <section class="items-grid" id="itemsGrid">
+            <button onclick="searchItems()" class="home-search-button">
+                Search Items →
+            </button>
 
-            <article class="item-card" data-type="lost">
-                <div class="item-image wallet-image">
-                    <span>WALLET</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-lost">LOST</span>
-                    <h3>Black Wallet</h3>
-                    <p>Black leather wallet with a college ID card.</p>
-                    <p><strong>Location:</strong> Library</p>
-                    <p><strong>Date:</strong> 21 Nov 2026</p>
-                    <a href="item-details.html?id=sample-wallet" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
+        </div>
 
-            <article class="item-card" data-type="found">
-                <div class="item-image bottle-image">
-                    <span>WATER BOTTLE</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-found">FOUND</span>
-                    <h3>Blue Water Bottle</h3>
-                    <p>Blue reusable bottle with a sticker.</p>
-                    <p><strong>Location:</strong> Block A</p>
-                    <p><strong>Date:</strong> 20 Nov 2026</p>
-                    <a href="item-details.html?id=sample-bottle" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
+    </section>
 
-            <article class="item-card" data-type="lost">
-                <div class="item-image headphones-image">
-                    <span>HEADPHONES</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-lost">LOST</span>
-                    <h3>Wireless Headphones</h3>
-                    <p>Black wireless headphones with a case.</p>
-                    <p><strong>Location:</strong> Canteen</p>
-                    <p><strong>Date:</strong> 19 Nov 2026</p>
-                    <a href="item-details.html?id=sample-headphones" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
 
-            <article class="item-card" data-type="found">
-                <div class="item-image id-image">
-                    <span>ID CARD</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-found">FOUND</span>
-                    <h3>Student ID Card</h3>
-                    <p>Student identification card found on campus.</p>
-                    <p><strong>Location:</strong> Cafeteria</p>
-                    <p><strong>Date:</strong> 18 Nov 2026</p>
-                    <a href="item-details.html?id=sample-idcard" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
+    <!-- Item Listings -->
+    <section class="listing-section home-listing-section b2y-listings">
 
-            <article class="item-card" data-type="lost">
-                <div class="item-image keys-image">
-                    <span>KEYS</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-lost">LOST</span>
-                    <h3>Set of Keys</h3>
-                    <p>Three keys attached to a small keychain.</p>
-                    <p><strong>Location:</strong> Parking Area</p>
-                    <p><strong>Date:</strong> 17 Nov 2026</p>
-                    <a href="item-details.html?id=sample-keys" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
+        <div class="section-heading home-section-heading">
 
-            <article class="item-card" data-type="found">
-                <div class="item-image notebook-image">
-                    <span>NOTEBOOK</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-found">FOUND</span>
-                    <h3>Blue Notebook</h3>
-                    <p>Blue notebook with handwritten notes.</p>
-                    <p><strong>Location:</strong> Classroom B</p>
-                    <p><strong>Date:</strong> 16 Nov 2026</p>
-                    <a href="item-details.html?id=sample-notebook" class="item-button">
-                        View Details
-                    </a>
-                </div>
-            </article>
+            <div>
+                <div class="b2y-section-label">✦ CAMPUS COMMUNITY</div>
+                <h2>Recently reported items</h2>
+                <p>Take a look at belongings recently reported around campus.</p>
+            </div>
 
-        </section>
+            <a href="items.html" class="view-all-link">
+                View All Items →
+            </a>
 
-        <p id="noItemsMessage" class="no-items" hidden>
+        </div>
+
+        <div class="item-grid" id="itemList">
+
+            <!-- JavaScript displays items here -->
+
+        </div>
+
+        <p id="noResults" class="no-results" hidden>
             No matching items found.
         </p>
 
-        <div class="items-report-link">
-            <p>Can't find your item?</p>
-            <a href="report-item.html">Report a Lost or Found Item</a>
+    </section>
+
+
+    <!-- How It Works -->
+    <section class="how-section home-how-section b2y-how">
+
+        <div class="b2y-section-label">✦ SIMPLE. QUICK. CONNECTED.</div>
+
+        <h2>Lost to found, in three simple steps.</h2>
+
+        <p class="how-intro">
+            Getting your belongings back should be simple. Here's how Back2You makes it happen.
+        </p>
+
+        <div class="how-grid">
+
+            <div class="how-card">
+                <div class="how-number">01</div>
+                <div class="how-icon">📝</div>
+                <h3>Report an item</h3>
+                <p>
+                    Lost something or found something? Share its details with your campus community.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <div class="how-number">02</div>
+                <div class="how-icon">🔎</div>
+                <h3>Find a match</h3>
+                <p>
+                    Browse reported belongings and search for an item that matches your description.
+                </p>
+            </div>
+
+            <div class="how-card">
+                <div class="how-number">03</div>
+                <div class="how-icon">🤝</div>
+                <h3>Claim your item</h3>
+                <p>
+                    Submit a claim and follow its progress until you are reunited with your belongings.
+                </p>
+            </div>
+
         </div>
 
-    </main>
+    </section>
 
-    <footer class="footer">
-        <p>© 2026 Back2You | Campus Lost and Found Portal</p>
+
+    <!-- Call To Action -->
+    <section class="home-cta b2y-cta">
+
+        <div>
+            <div class="b2y-section-label">✦ BE PART OF THE SOLUTION</div>
+            <h2>Found something? Be someone's good news.</h2>
+            <p>
+                Your small action could make a big difference to another student.
+            </p>
+        </div>
+
+        <a href="report-item.html" class="cta-button">
+            Report Found Item →
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+    <footer class="home-footer b2y-footer">
+
+        <div class="footer-main">
+
+            <div class="b2y-footer-brand">
+                <h3>Back<span>2You</span><small>.</small></h3>
+                <p>
+                    Every lost item deserves a way home. Bringing the Sai University community closer, one returned belonging at a time.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="items.html">Browse Items</a>
+                <a href="report-item.html">Report Item</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Your Account</h4>
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+                <a href="admin-login.html">Admin Login</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 Back2You | Sai University</p>
+            <p>Made for the campus community. ♥</p>
+        </div>
+
     </footer>
 
-    <script src="js/items.js"></script>
+
+    <script src="js/main.js"></script>
 
 </body>
 
