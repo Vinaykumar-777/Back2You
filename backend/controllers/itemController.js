@@ -13,13 +13,8 @@ const createItem = async(req, res) => {
             type
         } = req.body;
 
-        if (!itemName ||
-            !category ||
-            !description ||
-            !location ||
-            !date ||
-            !type
-        ) {
+        if (!itemName || !category || !description ||
+            !location || !date || !type) {
             return res.status(400).json({
                 success: false,
                 message: "Please fill in all required fields."
@@ -100,6 +95,15 @@ const getItems = async(req, res) => {
         }
 
         if (status) {
+            const allowedStatuses = ["available", "claimed", "returned"];
+
+            if (!allowedStatuses.includes(status)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid item status."
+                });
+            }
+
             filter.status = status;
         }
 
@@ -189,6 +193,14 @@ const updateItem = async(req, res) => {
             return res.status(403).json({
                 success: false,
                 message: "You can only update your own items."
+            });
+        }
+
+        if (req.body.type !== undefined &&
+            !["lost", "found"].includes(req.body.type)) {
+            return res.status(400).json({
+                success: false,
+                message: "Type must be lost or found."
             });
         }
 

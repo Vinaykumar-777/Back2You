@@ -14,6 +14,17 @@ const registerUser = async(req, res) => {
             });
         }
 
+        const cleanName = name.trim();
+        const cleanStudentId = studentId.trim();
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!cleanName || !cleanStudentId || !cleanEmail) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter valid registration details."
+            });
+        }
+
         if (password.length < 6) {
             return res.status(400).json({
                 success: false,
@@ -23,8 +34,8 @@ const registerUser = async(req, res) => {
 
         const existingUser = await User.findOne({
             $or: [
-                { email: email.toLowerCase().trim() },
-                { studentId: studentId.trim() }
+                { email: cleanEmail },
+                { studentId: cleanStudentId }
             ]
         });
 
@@ -38,9 +49,9 @@ const registerUser = async(req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = await User.create({
-            name,
-            studentId,
-            email,
+            name: cleanName,
+            studentId: cleanStudentId,
+            email: cleanEmail,
             password: hashedPassword
         });
 
@@ -80,8 +91,15 @@ const loginUser = async(req, res) => {
             });
         }
 
+        if (!process.env.JWT_SECRET) {
+            return res.status(500).json({
+                success: false,
+                message: "Server authentication configuration error."
+            });
+        }
+
         const user = await User.findOne({
-            email: email.toLowerCase().trim()
+            email: email.trim().toLowerCase()
         }).select("+password");
 
         if (!user) {
@@ -104,13 +122,11 @@ const loginUser = async(req, res) => {
         }
 
         const token = jwt.sign({
-                id: user._id,
-                role: user.role
-            },
-            process.env.JWT_SECRET, {
-                expiresIn: "1d"
-            }
-        );
+            id: user._id,
+            role: user.role
+        }, process.env.JWT_SECRET, {
+            expiresIn: "1d"
+        });
 
         res.status(200).json({
             success: true,

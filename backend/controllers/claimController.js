@@ -24,17 +24,10 @@ const createClaim = async(req, res) => {
             });
         }
 
-        if (item.type !== "found") {
+        if (item.type !== "found" || item.status !== "available") {
             return res.status(400).json({
                 success: false,
-                message: "You can only claim found items."
-            });
-        }
-
-        if (item.status !== "available") {
-            return res.status(400).json({
-                success: false,
-                message: "This item is no longer available."
+                message: "This item cannot be claimed."
             });
         }
 
@@ -205,26 +198,43 @@ const reviewClaim = async(req, res) => {
             await item.save();
         }
 
-        // Update claim status
         claim.status = status;
         claim.reviewedBy = req.user.id;
         claim.reviewedAt = new Date();
 
         await claim.save();
 
-        // Create notification for the student
+        // Reject other pending claims if this claim is approved
+        if (status === "approved") {
+            const otherPendingClaims = await Claim.find({
+                item: claim.item,
+                _id: { $ne: claim._id },
+                status: "pending"
+            });
+
+            for (const otherClaim of otherPendingClaims) {
+                otherClaim.status = "rejected";
+                otherClaim.reviewedBy = req.user.id;
+                otherClaim.reviewedAt = new Date();
+                await otherClaim.save();
+
+                await Notification.create({
+                    recipient: otherClaim.claimedBy,
+                    title: "Claim Rejected",
+                    message: "Another student's claim for " + item.itemName + " was approved.",
+                    type: "claim_rejected",
+                    relatedItem: item._id
+                });
+            }
+        }
+
         await Notification.create({
             recipient: claim.claimedBy,
-
-            title: status === "approved" ?
-                "Claim Approved!" : "Claim Rejected",
-
+            title: status === "approved" ? "Claim Approved!" : "Claim Rejected",
             message: status === "approved" ?
-                "Good news! Your claim for " + item.itemName + " has been approved." : "Your claim for " + item.itemName + " has been rejected.",
-
-            type: status === "approved" ?
-                "claim_approved" : "claim_rejected",
-
+                "Good news! Your claim for " + item.itemName + " has been approved." :
+                "Your claim for " + item.itemName + " has been rejected.",
+            type: status === "approved" ? "claim_approved" : "claim_rejected",
             relatedItem: item._id
         });
 

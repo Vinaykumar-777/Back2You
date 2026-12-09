@@ -31,7 +31,9 @@ const getProfile = async(req, res) => {
 // UPDATE STUDENT PROFILE
 const updateProfile = async(req, res) => {
     try {
-        const { name, studentId, email } = req.body;
+        const name = String(req.body.name || "").trim();
+        const studentId = String(req.body.studentId || "").trim();
+        const email = String(req.body.email || "").trim().toLowerCase();
 
         if (!name || !studentId || !email) {
             return res.status(400).json({
@@ -40,10 +42,24 @@ const updateProfile = async(req, res) => {
             });
         }
 
+        if (name.length < 3) {
+            return res.status(400).json({
+                success: false,
+                message: "Name must contain at least 3 characters."
+            });
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please enter a valid email address."
+            });
+        }
+
         const existingUser = await User.findOne({
             $or: [
-                { email: email.toLowerCase().trim() },
-                { studentId: studentId.trim() }
+                { email },
+                { studentId }
             ],
             _id: { $ne: req.user.id }
         });
@@ -57,9 +73,9 @@ const updateProfile = async(req, res) => {
 
         const user = await User.findByIdAndUpdate(
             req.user.id, {
-                name: name.trim(),
-                studentId: studentId.trim(),
-                email: email.toLowerCase().trim()
+                name,
+                studentId,
+                email
             }, {
                 new: true,
                 runValidators: true

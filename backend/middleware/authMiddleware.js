@@ -3,6 +3,13 @@ const jwt = require("jsonwebtoken");
 // Verify whether the user is logged in
 const protect = (req, res, next) => {
     try {
+        if (!process.env.JWT_SECRET) {
+            return res.status(500).json({
+                success: false,
+                message: "Server authentication configuration error."
+            });
+        }
+
         const authHeader = req.headers.authorization;
 
         if (!authHeader || !authHeader.startsWith("Bearer ")) {
