@@ -12,7 +12,6 @@
 
 <body class="dashboard-page">
 
-    <!-- Navigation Bar -->
     <nav class="navbar">
 
         <div class="logo">Back2You</div>
@@ -30,10 +29,8 @@
 
     </nav>
 
-    <!-- Dashboard Main Content -->
     <main class="dashboard-container">
 
-        <!-- Welcome Section -->
         <section class="dashboard-welcome">
 
             <div>
@@ -47,21 +44,20 @@
 
         </section>
 
-        <!-- Dashboard Statistics -->
         <section class="dashboard-stats">
 
             <div class="dashboard-stat-card">
-                <h3>3</h3>
+                <h3 id="totalItemsCount">0</h3>
                 <p>Items Reported</p>
             </div>
 
             <div class="dashboard-stat-card">
-                <h3>2</h3>
+                <h3 id="lostItemsCount">0</h3>
                 <p>Lost Items</p>
             </div>
 
             <div class="dashboard-stat-card">
-                <h3>1</h3>
+                <h3 id="foundItemsCount">0</h3>
                 <p>Found Items</p>
             </div>
 
@@ -72,7 +68,6 @@
 
         </section>
 
-        <!-- My Reported Items -->
         <section class="dashboard-section">
 
             <h2>My Reported Items</h2>
@@ -91,34 +86,9 @@
                     </thead>
 
                     <tbody id="myItemsList">
-
                         <tr>
-                            <td>Black Wallet</td>
-                            <td>Lost</td>
-                            <td>Library</td>
-                            <td>
-                                <span class="status-pending">Pending</span>
-                            </td>
+                            <td colspan="4">Loading your reported items...</td>
                         </tr>
-
-                        <tr>
-                            <td>Blue Water Bottle</td>
-                            <td>Lost</td>
-                            <td>Block A</td>
-                            <td>
-                                <span class="status-found">Found</span>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>Student ID Card</td>
-                            <td>Found</td>
-                            <td>Cafeteria</td>
-                            <td>
-                                <span class="status-pending">Pending</span>
-                            </td>
-                        </tr>
-
                     </tbody>
 
                 </table>
@@ -127,15 +97,12 @@
 
         </section>
 
-        <!-- My Recent Claims -->
         <section class="dashboard-section">
 
             <h2>My Recent Claims</h2>
 
             <div id="recentClaims">
-
-                <p>No claims submitted yet.</p>
-
+                <p>Loading your recent claims...</p>
             </div>
 
             <a href="claims.html" class="dashboard-link">
@@ -146,14 +113,12 @@
 
     </main>
 
-    <!-- Footer -->
     <footer class="footer">
-
         <p>© 2026 Back2You | Campus Lost and Found Portal</p>
-
     </footer>
 
     <script src="js/dashboard.js"></script>
+    <script src="js/logout.js"></script>
 
 </body>
 

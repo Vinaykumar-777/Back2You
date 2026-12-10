@@ -1,5 +1,8 @@
 // BACK2YOU - STUDENT PROFILE
 
+const PROFILE_API_URL =
+    "https://back2you-5fqz.onrender.com/api/profile";
+
 document.addEventListener("DOMContentLoaded", function() {
 
     const editBtn = document.getElementById("editBtn");
@@ -8,12 +11,13 @@ document.addEventListener("DOMContentLoaded", function() {
 
     const profileName = document.getElementById("profileName");
     const profileMessage = document.getElementById("profileMessage");
-
     const avatarText = document.querySelector(".profile-avatar span");
 
-    const fields = ["name", "email", "phone"];
+    const fields = ["name", "studentId", "email"];
 
-    const STORAGE_KEY = "campusFindProfile";
+    const token = localStorage.getItem("campusFindToken");
+
+    let originalValues = {};
 
     if (!editBtn || !saveBtn || !cancelBtn ||
         !profileName || !profileMessage || !avatarText) {
@@ -22,179 +26,168 @@ document.addEventListener("DOMContentLoaded", function() {
         return;
     }
 
-    let originalValues = {};
-
-    // LOAD SAVED PROFILE
-    function loadProfile() {
-
-        let savedProfile = null;
-
-        try {
-
-            savedProfile = JSON.parse(
-                localStorage.getItem(STORAGE_KEY)
-            );
-
-        } catch (error) {
-
-            console.error("Unable to load profile:", error);
-
-        }
-
-        fields.forEach(function(id) {
-
-            const field = document.getElementById(id);
-
-            if (!field) return;
-
-            if (savedProfile && savedProfile[id] !== undefined) {
-                field.value = savedProfile[id];
-            }
-
-            field.disabled = true;
-
-        });
-
-        updateProfileDisplay();
-
+    function showMessage(message, type = "error") {
+        profileMessage.textContent = message;
+        profileMessage.style.color =
+            type === "success" ? "green" : "red";
     }
 
-    // UPDATE PROFILE NAME AND AVATAR
     function updateProfileDisplay() {
-
         const name = document.getElementById("name").value.trim();
 
         profileName.textContent = name || "Student";
-
         avatarText.textContent = name ?
             name.charAt(0).toUpperCase() :
             "S";
-
     }
 
-    // SHOW EDIT MODE
+    function setEditMode(enabled) {
+        fields.forEach(function(id) {
+            const field = document.getElementById(id);
+            if (field) field.disabled = !enabled;
+        });
+
+        editBtn.hidden = enabled;
+        saveBtn.hidden = !enabled;
+        cancelBtn.hidden = !enabled;
+    }
+
+    async function loadProfile() {
+
+        if (!token) {
+            showMessage("Please log in to view your profile.");
+            return;
+        }
+
+        try {
+            const response = await fetch(PROFILE_API_URL, {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success || !data.user) {
+                throw new Error(data.message || "Unable to load profile.");
+            }
+
+            fields.forEach(function(id) {
+                const field = document.getElementById(id);
+                if (field) {
+                    field.value = data.user[id] || "";
+                }
+            });
+
+            originalValues = {};
+            fields.forEach(function(id) {
+                originalValues[id] =
+                    document.getElementById(id).value;
+            });
+
+            updateProfileDisplay();
+            setEditMode(false);
+
+        } catch (error) {
+            console.error("Profile loading error:", error);
+            showMessage(error.message);
+        }
+    }
+
     editBtn.addEventListener("click", function() {
 
         originalValues = {};
 
         fields.forEach(function(id) {
-
-            const field = document.getElementById(id);
-
-            originalValues[id] = field.value;
-
-            field.disabled = false;
-
+            originalValues[id] =
+                document.getElementById(id).value;
         });
 
-        editBtn.hidden = true;
-        saveBtn.hidden = false;
-        cancelBtn.hidden = false;
-
+        setEditMode(true);
         profileMessage.textContent = "";
-
     });
 
-    // SAVE PROFILE
-    saveBtn.addEventListener("click", function() {
+    saveBtn.addEventListener("click", async function() {
 
         const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const phone = document.getElementById("phone").value.trim();
+        const studentId =
+            document.getElementById("studentId").value.trim();
+        const email =
+            document.getElementById("email").value.trim().toLowerCase();
 
-        if (!name || !email || !phone) {
-
-            profileMessage.textContent =
-                "Please fill in all editable fields.";
-
+        if (!name || !studentId || !email) {
+            showMessage("Please fill in all required fields.");
             return;
+        }
 
+        if (name.length < 3) {
+            showMessage("Name must contain at least 3 characters.");
+            return;
         }
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-
-            profileMessage.textContent =
-                "Please enter a valid email address.";
-
+            showMessage("Please enter a valid email address.");
             return;
-
         }
 
-        if (!/^[0-9]{10}$/.test(phone)) {
-
-            profileMessage.textContent =
-                "Please enter a valid 10-digit phone number.";
-
-            return;
-
-        }
-
-        const profile = {
-            name: name,
-            email: email,
-            phone: phone
-        };
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Saving...";
 
         try {
+            const response = await fetch(PROFILE_API_URL, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    name,
+                    studentId,
+                    email
+                })
+            });
 
-            localStorage.setItem(
-                STORAGE_KEY,
-                JSON.stringify(profile)
-            );
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to update profile.");
+            }
+
+            fields.forEach(function(id) {
+                document.getElementById(id).value = data.user[id] || "";
+            });
+
+            originalValues = {};
+            fields.forEach(function(id) {
+                originalValues[id] =
+                    document.getElementById(id).value;
+            });
+
+            updateProfileDisplay();
+            setEditMode(false);
+            showMessage("Profile updated successfully!", "success");
 
         } catch (error) {
-
-            console.error("Unable to save profile:", error);
-
-            profileMessage.textContent =
-                "Unable to save profile. Please try again.";
-
-            return;
-
+            console.error("Profile update error:", error);
+            showMessage(error.message);
+        } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "Save Changes";
         }
-
-        fields.forEach(function(id) {
-
-            document.getElementById(id).disabled = true;
-
-        });
-
-        updateProfileDisplay();
-
-        editBtn.hidden = false;
-        saveBtn.hidden = true;
-        cancelBtn.hidden = true;
-
-        profileMessage.textContent =
-            "Profile updated successfully!";
-
     });
 
-    // CANCEL EDITING
     cancelBtn.addEventListener("click", function() {
 
         fields.forEach(function(id) {
-
-            const field = document.getElementById(id);
-
-            field.value = originalValues[id];
-            field.disabled = true;
-
+            document.getElementById(id).value =
+                originalValues[id] || "";
         });
 
         updateProfileDisplay();
-
-        editBtn.hidden = false;
-        saveBtn.hidden = true;
-        cancelBtn.hidden = true;
-
+        setEditMode(false);
         profileMessage.textContent = "";
-
     });
 
-    // INITIAL LOAD
     loadProfile();
-
-    console.log("Back2You Profile loaded successfully!");
 
 });

@@ -4,7 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Notifications | Back2You</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -12,7 +14,9 @@
 
     <header class="header">
         <div class="container">
+
             <h1>Back2You</h1>
+
             <nav>
                 <a href="dashboard.html">Dashboard</a>
                 <a href="items.html">Browse Items</a>
@@ -22,6 +26,7 @@
                 <a href="notifications.html" class="active">Notifications</a>
                 <a href="login.html">Logout</a>
             </nav>
+
         </div>
     </header>
 
@@ -33,15 +38,17 @@
         </section>
 
         <section class="notification-summary">
+
             <div class="notification-count">
-                <h3 id="totalCount">5</h3>
+                <h3 id="totalCount">0</h3>
                 <p>Total Notifications</p>
             </div>
 
             <div class="notification-count">
-                <h3 id="unreadCount">3</h3>
+                <h3 id="unreadCount">0</h3>
                 <p>Unread Notifications</p>
             </div>
+
         </section>
 
         <section class="notification-controls">
@@ -59,72 +66,7 @@
         </section>
 
         <section class="notification-list" id="notificationList">
-
-            <article class="notification-card unread" data-id="1">
-                <div class="notification-icon">✅</div>
-                <div class="notification-content">
-                    <h3>Claim Approved!</h3>
-                    <p>Your claim for the Black Wallet has been approved.</p>
-                    <small>Today, 10:30 AM</small>
-                </div>
-                <div class="notification-actions">
-                    <button class="mark-read-btn">Mark Read</button>
-                    <button class="delete-btn">Delete</button>
-                </div>
-            </article>
-
-            <article class="notification-card unread" data-id="2">
-                <div class="notification-icon">📢</div>
-                <div class="notification-content">
-                    <h3>New Item Reported</h3>
-                    <p>A Blue Water Bottle has been reported in the library.</p>
-                    <small>Yesterday, 3:15 PM</small>
-                </div>
-                <div class="notification-actions">
-                    <button class="mark-read-btn">Mark Read</button>
-                    <button class="delete-btn">Delete</button>
-                </div>
-            </article>
-
-            <article class="notification-card unread" data-id="3">
-                <div class="notification-icon">⏳</div>
-                <div class="notification-content">
-                    <h3>Claim Under Review</h3>
-                    <p>Your claim for Wireless Headphones is being reviewed.</p>
-                    <small>Yesterday, 11:00 AM</small>
-                </div>
-                <div class="notification-actions">
-                    <button class="mark-read-btn">Mark Read</button>
-                    <button class="delete-btn">Delete</button>
-                </div>
-            </article>
-
-            <article class="notification-card read" data-id="4">
-                <div class="notification-icon">❌</div>
-                <div class="notification-content">
-                    <h3>Claim Rejected</h3>
-                    <p>Your claim for the Student ID Card was rejected.</p>
-                    <small>2 days ago</small>
-                </div>
-                <div class="notification-actions">
-                    <button class="mark-read-btn">Mark Read</button>
-                    <button class="delete-btn">Delete</button>
-                </div>
-            </article>
-
-            <article class="notification-card read" data-id="5">
-                <div class="notification-icon">👋</div>
-                <div class="notification-content">
-                    <h3>Welcome to Back2You!</h3>
-                    <p>Thank you for joining our campus lost-and-found community.</p>
-                    <small>3 days ago</small>
-                </div>
-                <div class="notification-actions">
-                    <button class="mark-read-btn">Mark Read</button>
-                    <button class="delete-btn">Delete</button>
-                </div>
-            </article>
-
+            <p>Loading notifications...</p>
         </section>
 
         <p id="emptyMessage" hidden>No notifications found.</p>
@@ -132,6 +74,7 @@
     </main>
 
     <script src="js/notifications.js"></script>
+    <script src="js/logout.js"></script>
 
 </body>
 

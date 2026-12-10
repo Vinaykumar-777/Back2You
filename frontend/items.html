@@ -1,17 +1,19 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Browse Items | Back2You</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="items-page">
 
     <nav class="navbar">
+
         <div class="logo">Back2You</div>
 
         <div class="nav-links">
@@ -25,13 +27,17 @@
             <a href="notifications.html">Notifications</a>
             <a href="login.html">Logout</a>
         </div>
+
     </nav>
 
     <main class="items-container">
 
         <section class="items-header">
             <h1>Lost and Found Items</h1>
-            <p>Search for lost belongings or help someone find their item.</p>
+
+            <p>
+                Search for lost belongings or help someone find their item.
+            </p>
         </section>
 
         <section class="items-controls">
@@ -47,14 +53,18 @@
         </section>
 
         <section class="items-grid" id="itemsGrid">
+            <p>Loading items...</p>
+        </section>
 
-            <article class="item-card" data-type="lost">
-                <div class="item-image wallet-image">
-                    <span>WALLET</span>
-                </div>
-                <div class="item-details">
-                    <span class="item-lost">LOST</span>
-                    <h3>Black Wallet</h3>
-                    <p>Black leather wallet with a college ID card.</p>
-                    <p><strong>Location:</strong> Library</p>
-                    <p><strong>Date:</strong> 21 Nov 202
+        <p id="noItemsMessage" hidden>
+            No items found.
+        </p>
+
+    </main>
+
+    <script src="js/items.js"></script>
+    <script src="js/logout.js"></script>
+
+</body>
+
+</html>

@@ -1,196 +1,161 @@
-// BACK2YOU - CLAIM SUBMISSION FORM
+// BACK2YOU - CLAIM SUBMISSION
+
+const CLAIM_API_URL =
+    "https://back2you-5fqz.onrender.com/api/claims";
+
+const ITEMS_API_URL =
+    "https://back2you-5fqz.onrender.com/api/items";
 
 document.addEventListener("DOMContentLoaded", function() {
 
     const claimForm = document.getElementById("claimForm");
     const claimMessage = document.getElementById("claimMessage");
-    const proofImage = document.getElementById("proofImage");
     const itemNameInput = document.getElementById("itemName");
     const selectedItemIdInput = document.getElementById("selectedItemId");
+    const submitButton = claimForm.querySelector('button[type="submit"]');
 
-    if (!claimForm || !claimMessage || !proofImage || !itemNameInput) {
-        console.error("Claim form elements not found!");
+    if (!claimForm || !claimMessage || !itemNameInput ||
+        !selectedItemIdInput || !submitButton) {
+        console.error("Claim form elements are missing.");
         return;
     }
 
-    // SAMPLE ITEMS
-    const sampleItems = {
-        "sample-wallet": "Black Wallet",
-        "sample-bottle": "Blue Water Bottle",
-        "sample-headphones": "Wireless Headphones",
-        "sample-idcard": "Student ID Card",
-        "sample-keys": "Set of Keys",
-        "sample-notebook": "Blue Notebook"
-    };
+    const token = localStorage.getItem("campusFindToken");
 
-    // GET SELECTED ITEM ID FROM URL
     const urlParams = new URLSearchParams(window.location.search);
     const itemId = urlParams.get("itemId");
 
-    if (itemId) {
+    function showMessage(message, type) {
+        claimMessage.textContent = message;
+        claimMessage.className = "claim-message " + type;
+        claimMessage.hidden = false;
+    }
 
-        if (selectedItemIdInput) {
-            selectedItemIdInput.value = itemId;
+    async function loadSelectedItem() {
+        if (!itemId) {
+            showMessage("Please select a found item before submitting a claim.", "error");
+            submitButton.disabled = true;
+            return;
         }
 
-        let selectedItemName = sampleItems[itemId];
+        selectedItemIdInput.value = itemId;
 
-        // Check saved reports if it is not a sample item
-        if (!selectedItemName) {
-            try {
-                const reports = JSON.parse(
-                    localStorage.getItem("campusFindItems") || "[]"
-                );
-
-                const selectedItem = reports.find(function(item) {
-                    return item.id === itemId;
-                });
-
-                if (selectedItem) {
-                    selectedItemName = selectedItem.name;
-                }
-
-            } catch (error) {
-                console.error("Unable to load selected item:", error);
-            }
-        }
-
-        if (selectedItemName) {
-            itemNameInput.value = selectedItemName;
-            itemNameInput.readOnly = true;
-        } else {
-            showMessage(
-                "Selected item could not be found. Please check the item name.",
-                "error"
+        try {
+            const response = await fetch(
+                `${ITEMS_API_URL}/${encodeURIComponent(itemId)}`
             );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success || !data.item) {
+                throw new Error(data.message || "Selected item not found.");
+            }
+
+            const item = data.item;
+
+            if (item.type !== "found" || item.status !== "available") {
+                throw new Error("This item is not currently available for claiming.");
+            }
+
+            itemNameInput.value = item.itemName;
+            itemNameInput.readOnly = true;
+
+        } catch (error) {
+            console.error("Selected item error:", error);
+            showMessage(error.message, "error");
+            submitButton.disabled = true;
         }
     }
 
-    // SUBMIT CLAIM
-    claimForm.addEventListener("submit", function(event) {
-
+    claimForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const studentName = document.getElementById("studentName").value.trim();
-        const studentId = document.getElementById("studentId").value.trim();
-        const studentEmail = document.getElementById("studentEmail").value.trim();
-        const itemName = itemNameInput.value.trim();
-        const itemDescription = document.getElementById("itemDescription").value.trim();
-        const ownershipProof = document.getElementById("ownershipProof").value.trim();
+        if (!token) {
+            showMessage("Please log in before submitting a claim.", "error");
+            return;
+        }
 
-        const image = proofImage.files[0];
+        const ownershipProof =
+            document.getElementById("ownershipProof").value.trim();
 
-        // VALIDATION
-        if (!studentName || !studentId || !studentEmail ||
-            !itemName || !itemDescription || !ownershipProof) {
+        const additionalDescription =
+            document.getElementById("itemDescription").value.trim();
 
+        const proofImage =
+            document.getElementById("proofImage").files[0];
+
+        if (!selectedItemIdInput.value) {
+            showMessage("Please select a valid item.", "error");
+            return;
+        }
+
+        if (!ownershipProof || !additionalDescription) {
             showMessage("Please complete all required fields.", "error");
             return;
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(studentEmail)) {
-            showMessage("Please enter a valid email address.", "error");
+        if (proofImage) {
+            showMessage(
+                "Supporting image upload is not available yet. Please remove the image and submit your text details.",
+                "error"
+            );
             return;
         }
 
-        if (image && !image.type.startsWith("image/")) {
-            showMessage("Please select a valid image file.", "error");
-            return;
-        }
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
 
-        if (image && image.size > 5 * 1024 * 1024) {
-            showMessage("Image size must not exceed 5 MB.", "error");
-            return;
-        }
-
-        // CREATE CLAIM
-        const newClaim = {
-            id: "CLM" + Date.now(),
-            itemId: selectedItemIdInput ? selectedItemIdInput.value : "",
-            studentName: studentName,
-            studentId: studentId,
-            studentEmail: studentEmail,
-            itemName: itemName,
-            itemDescription: itemDescription,
-            ownershipProof: ownershipProof,
-            imageName: image ? image.name : "No image uploaded",
-            dateSubmitted: new Date().toISOString(),
-            status: "Pending"
-        };
-
-        // SAVE CLAIM
         try {
+            const response = await fetch(CLAIM_API_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    itemId: selectedItemIdInput.value,
+                    ownershipProof: ownershipProof,
+                    additionalDescription: additionalDescription
+                })
+            });
 
-            const claims = JSON.parse(
-                localStorage.getItem("campusFindClaims") || "[]"
-            );
+            const data = await response.json();
 
-            if (!Array.isArray(claims)) {
-                throw new Error("Invalid claims storage.");
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to submit claim.");
             }
-
-            claims.push(newClaim);
-
-            localStorage.setItem(
-                "campusFindClaims",
-                JSON.stringify(claims)
-            );
 
             showMessage(
                 "Your claim has been submitted successfully!",
                 "success"
             );
 
-            console.log("Saved claim:", newClaim);
-
             claimForm.reset();
+            itemNameInput.value = "";
+            itemNameInput.readOnly = true;
+            selectedItemIdInput.value = itemId;
 
-            // Restore selected item name after resetting
-            if (itemId && sampleItems[itemId]) {
-                itemNameInput.value = sampleItems[itemId];
-                itemNameInput.readOnly = true;
-            } else if (itemId) {
-                try {
-                    const reports = JSON.parse(
-                        localStorage.getItem("campusFindItems") || "[]"
-                    );
-
-                    const selectedItem = reports.find(function(item) {
-                        return item.id === itemId;
-                    });
-
-                    if (selectedItem) {
-                        itemNameInput.value = selectedItem.name;
-                        itemNameInput.readOnly = true;
-                    }
-                } catch (error) {
-                    console.error(error);
-                }
-            }
-
-            if (selectedItemIdInput) {
-                selectedItemIdInput.value = itemId || "";
-            }
+            await loadSelectedItem();
 
         } catch (error) {
-
-            console.error("Unable to save claim:", error);
+            console.error("Claim submission error:", error);
 
             showMessage(
-                "Unable to save your claim. Please check your browser storage.",
+                error.message || "Unable to connect to server.",
                 "error"
             );
-        }
 
+        } finally {
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Claim";
+        }
     });
 
-    // DISPLAY MESSAGE
-    function showMessage(message, type) {
-
-        claimMessage.textContent = message;
-        claimMessage.className = "claim-message " + type;
-        claimMessage.hidden = false;
-
+    if (!token) {
+        showMessage("Please log in before submitting a claim.", "error");
+        submitButton.disabled = true;
+    } else {
+        loadSelectedItem();
     }
 
 });

@@ -1,18 +1,21 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Admin Dashboard | Back2You</title>
+
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body class="admin-page">
 
     <nav class="navbar">
+
         <div class="logo">Back2You Admin</div>
+
         <div class="nav-links">
             <a href="admin-dashboard.html">Dashboard</a>
             <a href="admin-items.html">Manage Items</a>
@@ -20,6 +23,7 @@
             <a href="index.html">Home</a>
             <a href="admin-login.html">Logout</a>
         </div>
+
     </nav>
 
     <main class="admin-container">
@@ -29,36 +33,39 @@
             <p>Manage Back2You lost and found activities.</p>
         </section>
 
+        <p id="adminDashboardMessage" hidden></p>
+
         <section class="admin-stats">
 
             <div class="admin-stat-card">
-                <h2>120</h2>
+                <h2 id="totalStudents">0</h2>
                 <p>Registered Students</p>
             </div>
 
             <div class="admin-stat-card">
-                <h2>45</h2>
+                <h2 id="totalItems">0</h2>
                 <p>Total Reported Items</p>
             </div>
 
             <div class="admin-stat-card">
-                <h2>25</h2>
+                <h2 id="totalLostItems">0</h2>
                 <p>Lost Items</p>
             </div>
 
             <div class="admin-stat-card">
-                <h2>20</h2>
+                <h2 id="totalFoundItems">0</h2>
                 <p>Found Items</p>
             </div>
 
             <div class="admin-stat-card">
-                <h2>8</h2>
+                <h2 id="pendingClaims">0</h2>
                 <p>Pending Claims</p>
             </div>
 
         </section>
 
         <section class="admin-section">
+
             <h2>Quick Management</h2>
 
             <div class="admin-management-grid">
@@ -74,13 +81,17 @@
                 </a>
 
             </div>
+
         </section>
 
         <section class="admin-section">
+
             <h2>Recent Reported Items</h2>
 
             <div class="admin-table-wrapper">
+
                 <table class="admin-table">
+
                     <thead>
                         <tr>
                             <th>Item</th>
@@ -90,30 +101,16 @@
                         </tr>
                     </thead>
 
-                    <tbody>
+                    <tbody id="recentItemsList">
                         <tr>
-                            <td>Black Wallet</td>
-                            <td>Lost</td>
-                            <td>Library</td>
-                            <td>Pending</td>
-                        </tr>
-
-                        <tr>
-                            <td>Blue Bottle</td>
-                            <td>Found</td>
-                            <td>Block A</td>
-                            <td>Approved</td>
-                        </tr>
-
-                        <tr>
-                            <td>Wireless Headphones</td>
-                            <td>Lost</td>
-                            <td>Canteen</td>
-                            <td>Pending</td>
+                            <td colspan="4">Loading reported items...</td>
                         </tr>
                     </tbody>
+
                 </table>
+
             </div>
+
         </section>
 
     </main>
@@ -122,7 +119,9 @@
         <p>© 2026 Back2You | Administration Panel</p>
     </footer>
 
+    <script src="js/admin-dashboard.js"></script>
+    <script src="js/logout.js"></script>
+
 </body>
 
 </html>
-```

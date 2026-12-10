@@ -1,5 +1,8 @@
 // BACK2YOU - STUDENT NOTIFICATIONS
 
+const NOTIFICATIONS_API_URL =
+    "https://back2you-5fqz.onrender.com/api/notifications";
+
 document.addEventListener("DOMContentLoaded", function() {
 
     const notificationList = document.getElementById("notificationList");
@@ -9,88 +12,89 @@ document.addEventListener("DOMContentLoaded", function() {
     const markAllReadBtn = document.getElementById("markAllReadBtn");
     const emptyMessage = document.getElementById("emptyMessage");
 
-    if (!notificationList || !totalCount || !unreadCount ||
-        !markAllReadBtn || !emptyMessage) {
-        console.error("Notification HTML elements are missing.");
-        return;
-    }
+    const token = localStorage.getItem("campusFindToken");
 
+    let allNotifications = [];
     let currentFilter = "all";
 
-    function getNotifications() {
-        try {
-            const saved = localStorage.getItem("campusFindNotifications");
-            const notifications = JSON.parse(saved || "[]");
-
-            return Array.isArray(notifications) ? notifications : [];
-        } catch (error) {
-            console.error("Unable to load notifications:", error);
-            return [];
-        }
+    function showMessage(message) {
+        notificationList.innerHTML = "";
+        const paragraph = document.createElement("p");
+        paragraph.textContent = message;
+        notificationList.appendChild(paragraph);
     }
 
-    function saveNotifications(notifications) {
-        localStorage.setItem(
-            "campusFindNotifications",
-            JSON.stringify(notifications)
-        );
+    function formatDate(dateValue) {
+        if (!dateValue) return "";
+
+        const date = new Date(dateValue);
+
+        return isNaN(date.getTime()) ?
+            "" :
+            date.toLocaleString("en-IN", {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit"
+            });
     }
 
-    function updateCounts(notifications) {
-        totalCount.textContent = notifications.length;
+    function getIcon(type) {
+        const icons = {
+            claim_approved: "✅",
+            claim_rejected: "❌",
+            item_update: "📢",
+            general: "🔔"
+        };
 
-        const unread = notifications.filter(function(notification) {
-            return notification.read !== true;
-        }).length;
-
-        unreadCount.textContent = unread;
+        return icons[type] || "🔔";
     }
 
-    function filterNotifications() {
-        const cards = notificationList.querySelectorAll(".notification-card");
-        let visibleCount = 0;
+    function updateCounts() {
+        totalCount.textContent = allNotifications.length;
 
-        cards.forEach(function(card) {
-            const isUnread = card.dataset.read === "false";
-
-            let show = true;
-
-            if (currentFilter === "unread") {
-                show = isUnread;
-            } else if (currentFilter === "read") {
-                show = !isUnread;
-            }
-
-            card.hidden = !show;
-
-            if (show) {
-                visibleCount++;
-            }
-        });
-
-        emptyMessage.hidden = visibleCount !== 0;
+        unreadCount.textContent = allNotifications.filter(
+            notification => !notification.isRead
+        ).length;
     }
 
     function displayNotifications() {
-        const notifications = getNotifications();
-
         notificationList.innerHTML = "";
 
-        notifications.forEach(function(notification) {
+        const filteredNotifications = allNotifications.filter(
+            function(notification) {
+                if (currentFilter === "unread") {
+                    return !notification.isRead;
+                }
+
+                if (currentFilter === "read") {
+                    return notification.isRead;
+                }
+
+                return true;
+            }
+        );
+
+        if (filteredNotifications.length === 0) {
+            emptyMessage.hidden = false;
+        } else {
+            emptyMessage.hidden = true;
+        }
+
+        filteredNotifications.forEach(function(notification) {
+
             const card = document.createElement("article");
 
-            const isRead = notification.read === true;
-
-            card.className = isRead ?
+            card.className = notification.isRead ?
                 "notification-card read" :
                 "notification-card unread";
 
-            card.dataset.id = notification.id;
-            card.dataset.read = String(isRead);
+            card.dataset.id = notification._id;
 
             const icon = document.createElement("div");
             icon.className = "notification-icon";
-            icon.textContent = notification.icon || "🔔";
+            icon.textContent = getIcon(notification.type);
 
             const content = document.createElement("div");
             content.className = "notification-content";
@@ -102,7 +106,7 @@ document.addEventListener("DOMContentLoaded", function() {
             message.textContent = notification.message || "";
 
             const date = document.createElement("small");
-            date.textContent = notification.date || "";
+            date.textContent = formatDate(notification.createdAt);
 
             content.appendChild(heading);
             content.appendChild(message);
@@ -112,11 +116,15 @@ document.addEventListener("DOMContentLoaded", function() {
             actions.className = "notification-actions";
 
             const markReadButton = document.createElement("button");
+            markReadButton.type = "button";
             markReadButton.className = "mark-read-btn";
-            markReadButton.textContent = isRead ? "Read" : "Mark Read";
-            markReadButton.disabled = isRead;
+            markReadButton.textContent = notification.isRead ?
+                "Read" :
+                "Mark Read";
+            markReadButton.disabled = notification.isRead;
 
             const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
             deleteButton.className = "delete-btn";
             deleteButton.textContent = "Delete";
 
@@ -130,12 +138,70 @@ document.addEventListener("DOMContentLoaded", function() {
             notificationList.appendChild(card);
         });
 
-        updateCounts(notifications);
-        filterNotifications();
+        updateCounts();
+    }
+
+    async function loadNotifications() {
+        if (!token) {
+            showMessage("Please log in to view your notifications.");
+            return;
+        }
+
+        try {
+            const response = await fetch(NOTIFICATIONS_API_URL, {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Unable to load notifications."
+                );
+            }
+
+            allNotifications = Array.isArray(data.notifications) ?
+                data.notifications :
+                [];
+
+            displayNotifications();
+
+        } catch (error) {
+            console.error("Notification loading error:", error);
+            showMessage(error.message);
+        }
+    }
+
+    async function performAction(url, method, notificationId = null) {
+        try {
+            const response = await fetch(url, {
+                method: method,
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(
+                    data.message || "Notification action failed."
+                );
+            }
+
+            await loadNotifications();
+
+        } catch (error) {
+            console.error("Notification action error:", error);
+            alert(error.message);
+        }
     }
 
     filterButtons.forEach(function(button) {
         button.addEventListener("click", function() {
+
             const selectedFilter = button.dataset.filter;
 
             if (!["all", "unread", "read"].includes(selectedFilter)) {
@@ -144,59 +210,50 @@ document.addEventListener("DOMContentLoaded", function() {
 
             currentFilter = selectedFilter;
 
-            filterButtons.forEach(function(btn) {
-                btn.classList.remove("active");
+            filterButtons.forEach(function(filterButton) {
+                filterButton.classList.remove("active");
             });
 
             button.classList.add("active");
 
-            filterNotifications();
+            displayNotifications();
         });
     });
 
     notificationList.addEventListener("click", function(event) {
-        const button = event.target.closest("button");
 
+        const button = event.target.closest("button");
         if (!button) return;
 
         const card = button.closest(".notification-card");
-
         if (!card) return;
 
-        const notifications = getNotifications();
-
-        const index = notifications.findIndex(function(notification) {
-            return String(notification.id) === String(card.dataset.id);
-        });
-
-        if (index === -1) return;
+        const notificationId = card.dataset.id;
 
         if (button.classList.contains("mark-read-btn")) {
-            notifications[index].read = true;
-            saveNotifications(notifications);
-            displayNotifications();
+            performAction(
+                `${NOTIFICATIONS_API_URL}/${encodeURIComponent(notificationId)}/read`,
+                "PATCH"
+            );
         }
 
         if (button.classList.contains("delete-btn")) {
-            notifications.splice(index, 1);
-            saveNotifications(notifications);
-            displayNotifications();
+            if (confirm("Are you sure you want to delete this notification?")) {
+                performAction(
+                    `${NOTIFICATIONS_API_URL}/${encodeURIComponent(notificationId)}`,
+                    "DELETE"
+                );
+            }
         }
     });
 
     markAllReadBtn.addEventListener("click", function() {
-        const notifications = getNotifications();
-
-        notifications.forEach(function(notification) {
-            notification.read = true;
-        });
-
-        saveNotifications(notifications);
-        displayNotifications();
+        performAction(
+            `${NOTIFICATIONS_API_URL}/read-all`,
+            "PATCH"
+        );
     });
 
-    displayNotifications();
-
-    console.log("Back2You Notifications loaded successfully!");
+    loadNotifications();
 
 });
