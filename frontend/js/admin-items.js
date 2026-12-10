@@ -27,7 +27,7 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     function escapeHTML(value) {
-        return String(value ? ? "").replace(/[&<>"']/g, function(char) {
+        return String(value === null || value === undefined ? "" : value).replace(/[&<>"']/g, function(char) {
             return {
                 "&": "&amp;",
                 "<": "&lt;",

@@ -1,133 +1,205 @@
-// BACK2YOU - ADMIN DASHBOARD
+// BACK2YOU - STUDENT DASHBOARD
 
-const ADMIN_DASHBOARD_API =
-    "https://back2you-5fqz.onrender.com/api/admin/dashboard";
-
-const ADMIN_ITEMS_API =
-    "https://back2you-5fqz.onrender.com/api/items";
+const DASHBOARD_API_URL =
+    "https://back2you-5fqz.onrender.com/api";
 
 document.addEventListener("DOMContentLoaded", function() {
 
     const token = localStorage.getItem("campusFindToken");
 
-    const dashboardMessage =
-        document.getElementById("adminDashboardMessage");
+    const itemsList = document.getElementById("myItemsList");
+    const recentClaims = document.getElementById("recentClaims");
 
-    const recentItemsList =
-        document.getElementById("recentItemsList");
-
-    function showMessage(message) {
-        dashboardMessage.textContent = message;
-        dashboardMessage.hidden = false;
-    }
+    const totalItemsCount = document.getElementById("totalItemsCount");
+    const lostItemsCount = document.getElementById("lostItemsCount");
+    const foundItemsCount = document.getElementById("foundItemsCount");
+    const pendingClaimsCount = document.getElementById("pendingClaimsCount");
 
     function formatStatus(status) {
-        if (!status) return "Available";
+        const value = (status || "available").toLowerCase();
 
-        return status.charAt(0).toUpperCase() + status.slice(1);
+        if (value === "claimed") return "Claimed";
+        if (value === "returned") return "Returned";
+
+        return "Available";
     }
 
-    async function loadStatistics() {
-        const response = await fetch(ADMIN_DASHBOARD_API, {
-            headers: {
-                "Authorization": `Bearer ${token}`
+    function formatDate(dateValue) {
+        if (!dateValue) return "Date unavailable";
+
+        const date = new Date(dateValue);
+
+        return isNaN(date.getTime()) ?
+            "Date unavailable" :
+            date.toLocaleDateString("en-IN");
+    }
+
+    async function loadMyItems() {
+
+        if (!itemsList) return;
+
+        try {
+            const response = await fetch(
+                `${DASHBOARD_API_URL}/items/my`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load reported items.");
             }
-        });
 
-        const data = await response.json();
+            const reports = Array.isArray(data.items) ? data.items : [];
 
-        if (!response.ok || !data.success) {
-            throw new Error(
-                data.message || "Unable to load dashboard statistics."
-            );
-        }
+            const lostItems = reports.filter(
+                item => item.type === "lost"
+            ).length;
 
-        const stats = data.statistics;
+            const foundItems = reports.filter(
+                item => item.type === "found"
+            ).length;
 
-        document.getElementById("totalStudents").textContent =
-            stats.totalStudents ? ? 0;
+            totalItemsCount.textContent = reports.length;
+            lostItemsCount.textContent = lostItems;
+            foundItemsCount.textContent = foundItems;
 
-        document.getElementById("totalItems").textContent =
-            stats.totalItems ? ? 0;
+            itemsList.innerHTML = "";
 
-        document.getElementById("totalLostItems").textContent =
-            stats.totalLostItems ? ? 0;
+            if (reports.length === 0) {
+                itemsList.innerHTML = `
+                    <tr>
+                        <td colspan="4">No items reported yet.</td>
+                    </tr>
+                `;
+                return;
+            }
 
-        document.getElementById("totalFoundItems").textContent =
-            stats.totalFoundItems ? ? 0;
+            reports.forEach(function(item) {
 
-        document.getElementById("pendingClaims").textContent =
-            stats.pendingClaims ? ? 0;
-    }
+                const row = document.createElement("tr");
 
-    async function loadRecentItems() {
-        const response = await fetch(ADMIN_ITEMS_API);
+                [
+                    item.itemName,
+                    item.type ? item.type.toUpperCase() : "-",
+                    item.location,
+                    formatStatus(item.status)
+                ].forEach(function(value) {
+                    const cell = document.createElement("td");
+                    cell.textContent = value || "-";
+                    row.appendChild(cell);
+                });
 
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-            throw new Error(
-                data.message || "Unable to load reported items."
-            );
-        }
-
-        const items = Array.isArray(data.items) ? data.items : [];
-
-        recentItemsList.innerHTML = "";
-
-        if (items.length === 0) {
-            recentItemsList.innerHTML = `
-                <tr>
-                    <td colspan="4">No reported items found.</td>
-                </tr>
-            `;
-            return;
-        }
-
-        items.slice(0, 5).forEach(function(item) {
-
-            const row = document.createElement("tr");
-
-            [
-                item.itemName || "N/A",
-                item.type ? item.type.toUpperCase() : "N/A",
-                item.location || "N/A",
-                formatStatus(item.status)
-            ].forEach(function(value) {
-
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
+                itemsList.appendChild(row);
 
             });
 
-            recentItemsList.appendChild(row);
+        } catch (error) {
+            console.error("Dashboard items error:", error);
 
-        });
-    }
-
-    async function loadAdminDashboard() {
-
-        if (!token) {
-            showMessage("Please log in as administrator.");
-            recentItemsList.innerHTML = `
+            itemsList.innerHTML = `
                 <tr>
-                    <td colspan="4">Administrator login required.</td>
+                    <td colspan="4">Unable to load reported items.</td>
                 </tr>
             `;
-            return;
-        }
-
-        try {
-            await loadStatistics();
-            await loadRecentItems();
-
-        } catch (error) {
-            console.error("Admin dashboard error:", error);
-            showMessage(error.message);
         }
     }
 
-    loadAdminDashboard();
+    async function loadMyClaims() {
+
+        if (!recentClaims) return;
+
+        try {
+            const response = await fetch(
+                `${DASHBOARD_API_URL}/claims/my`, {
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "Unable to load claims.");
+            }
+
+            const claims = Array.isArray(data.claims) ? data.claims : [];
+
+            const pending = claims.filter(
+                claim => claim.status === "pending"
+            ).length;
+
+            pendingClaimsCount.textContent = pending;
+
+            recentClaims.innerHTML = "";
+
+            if (claims.length === 0) {
+                recentClaims.textContent = "No claims submitted yet.";
+                return;
+            }
+
+            claims.slice(0, 3).forEach(function(claim) {
+
+                const summary = document.createElement("div");
+                summary.className = "claim-summary";
+
+                const details = document.createElement("div");
+
+                const heading = document.createElement("h3");
+                heading.textContent =
+                    (claim.item && claim.item.itemName) || "Item unavailable";
+
+                const date = document.createElement("p");
+                date.textContent =
+                    "Claim submitted: " + formatDate(claim.createdAt);
+
+                const status = document.createElement("span");
+                status.className =
+                    claim.status === "approved" ?
+                    "status-found" :
+                    "status-pending";
+
+                status.textContent =
+                    (claim.status || "pending").charAt(0).toUpperCase() +
+                    (claim.status || "pending").slice(1);
+
+                details.appendChild(heading);
+                details.appendChild(date);
+
+                summary.appendChild(details);
+                summary.appendChild(status);
+
+                recentClaims.appendChild(summary);
+
+            });
+
+        } catch (error) {
+            console.error("Dashboard claims error:", error);
+            recentClaims.textContent = "Unable to load recent claims.";
+        }
+    }
+
+    if (!token) {
+        if (itemsList) {
+            itemsList.innerHTML = `
+                <tr>
+                    <td colspan="4">Please log in to view your dashboard.</td>
+                </tr>
+            `;
+        }
+
+        if (recentClaims) {
+            recentClaims.textContent = "Please log in to view your claims.";
+        }
+
+        return;
+    }
+
+    loadMyItems();
+    loadMyClaims();
 
 });

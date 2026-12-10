@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 const heading = document.createElement("h3");
                 heading.textContent =
-                    claim.item ? .itemName || "Item unavailable";
+                    (claim.item && claim.item.itemName) || "Item unavailable";
 
                 const date = document.createElement("p");
                 date.textContent =
